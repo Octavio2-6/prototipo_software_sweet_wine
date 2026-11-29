@@ -1,0 +1,36 @@
+1. Requisitos da primeira etapa:
+
+    . Criar um documento com o Resumo do tema escolhido e quais requisitos vão ter no projeto.
+
+    . Requisitos Funcionais.
+
+    . Requisitos Não funcionais.
+
+    . Adicionar também a Modelagem do Banco de dados. (Pode Utilizar o brModelo) -- concluída
+
+2. Requisitos da segunda etapa:
+
+    . Ser desenvolvido em PHP com framework Laravel; = Em implementação
+
+    • Deve conter, ao menos, 3 cadastros (CRUD) básicos - ou seja, sem chaves estrangeiras (FKs);
+
+    • Deve conter, ao menos, 1 cadastro (CRUD) contendo FKs;
+
+    • Deve ser desenvolvido dentro do padrão MVC apresentado em aula; = Em implementação
+
+    • A base de dados deve ser projetada utilizando migrations; = Feita
+
+3. Requisitos da terceira etapa:
+
+    . Paginação;
+
+    . Pesquisa;
+
+    . Seeders;
+
+    . Sweet Alert;
+
+    . Cards (dashboard);
+
+
+        -------------------------Entrega: até 27/11.----------------------------------------

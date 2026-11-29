@@ -15,6 +15,18 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="layout-grid" :href="route('vinhos.index')" :current="request()->routeIs('vinhos.*')" wire:navigate>
+                        Vinhos
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="folder-git-2" :href="route('categorias.index')" :current="request()->routeIs('categorias.*')" wire:navigate>
+                        Categorias
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="book-open-text" :href="route('paises.index')" :current="request()->routeIs('paises.*')" wire:navigate>
+                        Países
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="layout-grid" :href="route('tipos-vinho.index')" :current="request()->routeIs('tipos-vinho.*')" wire:navigate>
+                        Tipos de vinho
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
@@ -95,6 +107,38 @@
                 <flux:toast />
             </flux:toast.group>
         @endpersist
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            @if (session('sucesso'))
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Sucesso',
+                    text: @json(session('sucesso')),
+                    confirmButtonColor: '#810a64'
+                });
+            @endif
+
+            document.querySelectorAll('.confirmar-exclusao').forEach(function (formulario) {
+                formulario.addEventListener('submit', function (evento) {
+                    evento.preventDefault();
+                    Swal.fire({
+                        title: 'Confirmar exclusão?',
+                        text: 'Esta ação não poderá ser desfeita.',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#810a64',
+                        cancelButtonColor: '#6b7280',
+                        confirmButtonText: 'Excluir',
+                        cancelButtonText: 'Cancelar'
+                    }).then(function (resultado) {
+                        if (resultado.isConfirmed) {
+                            formulario.submit();
+                        }
+                    });
+                });
+            });
+        </script>
 
         @fluxScripts
     </body>

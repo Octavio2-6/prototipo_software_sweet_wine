@@ -8,17 +8,16 @@
 
     <title>Inicio</title>
 
-    @vite(['../resources/css/app.css'], ['../resources/js/app.js'])
+    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
 </head>
 
-<body class="text-white" style="background-color: #4b042d">
+<body class="text-light mb-3" style="background-color: #4b042d">
 
     <div class="container-conteudo">
 
         @yield('categorias')
-
-        <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+        @yield('usuarios')
 
     </div>
     

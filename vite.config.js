@@ -1,54 +1,18 @@
-import {
-    defineConfig
-} from 'vite';
-import laravel, {refreshPaths} from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
-import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
     plugins: [
+        tailwindcss(),
         laravel({
             input: [
+                'resources/sass/app.scss',
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/passkeys.js',
             ],
-            refresh: [
-                ...refreshPaths,
-                'resources/views/**'
-            ],
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
+            refresh: true,
         }),
-        tailwindcss(),
     ],
-    server: {
-        cors: true,
-        port: 5173,      
-        strictPort: true, 
-        host: 'localhost',
-        hmr: {
-            host: 'localhost',
-            protocol: 'ws',
-            watch: {
-                ignored: [
-                    '**/node_modules/**',
-                    '**/node_modules/flowbite/**',
-                    '**/.agents/**',
-                    '**/.claude/**',
-                    '**/.cursor/**',
-                    '**/.junie/**',
-                    '**/storage/**',
-                    '**/vendor/**',
-                ],
-            },
-        },
-    },
-   optimizeDeps: {
-        include: ['flowbite'],
-   },
-
 });

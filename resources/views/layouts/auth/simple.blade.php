@@ -1,29 +1,25 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white antialiased dark:bg-linear-to-b dark:from-neutral-950 dark:to-neutral-900">
-        <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
-            <div class="flex w-full max-w-sm flex-col gap-2">
-                <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
-                    <span class="flex h-9 w-9 mb-1 items-center justify-center rounded-md">
-                        <x-app-logo-icon class="size-9 fill-current text-black dark:text-white" />
-                    </span>
-                    <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
-                </a>
-                <div class="flex flex-col gap-6">
-                    {{ $slot }}
-                </div>
+    <body class="sweet-wine-login">
+        <main class="container-fluid">
+            <div class="row min-vh-100 g-0">
+                <section class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center sweet-wine-login-panel">
+                    <div class="text-center text-light px-5">
+                        <h1 class="display-5 fw-bold mb-3">Sweet Wine</h1>
+                        <p class="lead">Organize sua adega, seus vinhos e suas experiências em um só lugar.</p>
+                    </div>
+                </section>
+                <section class="col-lg-6 d-flex align-items-center justify-content-center p-4">
+                    <div class="card shadow-lg sweet-wine-login-card border-0">
+                        <div class="card-body p-4 p-md-5">
+                            {{ $slot }}
+                        </div>
+                    </div>
+                </section>
             </div>
-        </div>
-
-        @persist('toast')
-            <flux:toast.group>
-                <flux:toast />
-            </flux:toast.group>
-        @endpersist
-
-        @fluxScripts
+        </main>
     </body>
 </html>

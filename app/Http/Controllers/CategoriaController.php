@@ -3,124 +3,77 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categoria;
-
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-
+use Illuminate\View\View;
 
 class CategoriaController extends Controller
 {
-    public function index() //A função index() é controlado pela view e lista todas as informações da tabela 
-    //de categorias
-
+    public function index(Request $request): View
     {
-
-        $categorias = Categoria::all();
+        $pesquisa = $request->string('pesquisa')->toString();
+        $categorias = Categoria::query()
+            ->when($pesquisa !== '', function ($query) use ($pesquisa) {
+                $query->where('nome', 'like', "%{$pesquisa}%")
+                    ->orWhere('descricao', 'like', "%{$pesquisa}%");
+            })
+            ->orderBy('nome')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('categorias.index', compact('categorias'));
-        //
     }
 
-    //controlado via View
-    public function create()
-
-    //create é uma função responsável por criar novos itens na view
-
+    public function create(): View
     {
-
-        return view('categorias.categoria.create');
-        
+        return view('categorias.create');
     }
 
-    
-    public function show(Categoria $categorias) //controlado via view
+    public function show(Categoria $categoria): View
     {
-        //A função show exibe os detalhes/informações do item ou objeto referenciado pelo id
-
-        return view('categorias.categoria.show', compact('categorias'));
-
-
+        return view('categorias.show', compact('categoria'));
     }
 
-   
-    public function edit(Categoria $categorias) //controlado via view
+    public function edit(Categoria $categoria): View
     {
-        //O método edit atua em uma página responsável pela edição de um item/objeto (atua como uma espécie de
-        //formulário )
-
-        return view('categorias.categoria.edit', compact('categorias'));
-
+        return view('categorias.edit', compact('categoria'));
     }
 
-    private function validarCriterioDeAutencticacao(Request $request) {
-
-        return $request::validate([
-
+    private function validar(Request $request): array
+    {
+        return $request->validate([
             'nome' => ['required', 'string', 'max:100'],
-            'descricao' => ['required', 'string', 'max:1000']
-
+            'descricao' => ['required', 'string', 'max:1000'],
         ], [
-
             'nome.required' => 'Informe o nome da categoria',
-            'nome.string' => 'Informe a descrição da categoria',
             'nome.max' => 'O nome deve ter no máximo 100 caracteres',
+            'descricao.required' => 'Informe a descrição da categoria',
             'descricao.string' => 'A descrição deve ser um texto',
-            'descricao.max' => 'A descricao deve ter no máximo 1000 caracteres'
-
+            'descricao.max' => 'A descrição deve ter no máximo 1000 caracteres',
         ]);
-
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-
-        Categorias::create($this->validarCriterioDeAutencticacao($request));
+        Categoria::create($this->validar($request));
 
         return redirect()->route('categorias.index')
-            ->with('Sucesso!', 'Categoria cadastrada com sucesso');
-
-        // Armazena as informações do formulário do CREATE
-
+            ->with('sucesso', 'Categoria cadastrada com sucesso');
     }
 
-    public function update(Request $request, Categoria $categorias) //Atualiza os registros/informações do 
-    //objeto repassado via id pelo método edit
+    public function update(Request $request, Categoria $categoria): RedirectResponse
     {
-
-        $categorias->update($this->validarCriterioDeAutencticacao($request));
+        $categoria->update($this->validar($request));
 
         return redirect()->route('categorias.index')
-            ->with('Sucesso', 'Categoria atualizada com sucesso');
-     
+            ->with('sucesso', 'Categoria atualizada com sucesso');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-
-    public function destroy(Categoria $categorias, Request $request)
+    public function destroy(Categoria $categoria): RedirectResponse
     {
-
-        $categorias->delete();
+        $categoria->delete();
 
         return redirect()->route('categorias.index')
-            ->with('Sucesso!', 'Categoria removida com sucesso');
-
-        //remove todas os dados do objeto repassado via id pelos métodos edit e update
-
+            ->with('sucesso', 'Categoria removida com sucesso');
     }
-
-
-
-    public function form(Request $request, Categoria $categorias)
-    {
-
-        $categorias->form();
-
-        return redirect()->route('categorias.index')
-            ->with('Sucesso', 'Criado Formulário de categorias');
-
-    }
-
 }
-
-?>

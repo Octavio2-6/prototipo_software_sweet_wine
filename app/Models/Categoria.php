@@ -6,11 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Categoria extends Model
 {
+    protected $table = 'categorias';
 
-protected $table = 'categorias'; //o nome da tabela em que o modelo está associado
-
-protected $fillable = ['nome', 'descricao']; 
-    //
+    protected $fillable = ['nome', 'descricao'];
 }
-
-?>

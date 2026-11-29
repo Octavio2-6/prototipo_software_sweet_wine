@@ -11,5 +11,4 @@
 
 @fonts
 
-@vite(['resources/css/app.css', 'resources/js/app.js'])
-@fluxAppearance
+@vite(['resources/sass/app.scss', 'resources/js/app.js'])

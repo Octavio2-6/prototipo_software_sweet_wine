@@ -1,0 +1,44 @@
+// Fonts
+@import url('https://fonts.bunny.net/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+.sweet-wine-app {
+    background-color: #4b042d;
+    min-height: 100vh;
+}
+
+.sweet-wine-navbar {
+    background-color: #290122;
+}
+
+.sweet-wine-login {
+    background-color: #4b042d;
+}
+
+.sweet-wine-login-panel {
+    background: linear-gradient(135deg, #290122 0%, #810a64 100%);
+}
+
+.sweet-wine-login-card {
+    width: 100%;
+    max-width: 460px;
+    border-radius: 1rem;
+}
+
+.sweet-wine-primary {
+    background-color: #810a64;
+    border-color: #810a64;
+    color: #ffffff;
+}
+
+.sweet-wine-primary:hover,
+.sweet-wine-primary:focus {
+    background-color: #63084e;
+    border-color: #63084e;
+    color: #ffffff;
+}
